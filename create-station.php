@@ -21,12 +21,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!empty($name) && !empty($stream_url) && !empty($genre_id)) {
 
         $stmt = $pdo->prepare("
-            INSERT INTO stations
-            INSERT INTO stations
-            (logo, name, stream_url, web_url, genre_id, user_id, api_key)
-            VALUES
-            (:logo, :name, :stream_url, :genre_id, :user_id, :api_key)
-        ");
+        INSERT INTO stations
+        (logo, name, stream_url, web_url, genre_id, user_id, api_key)
+        VALUES
+        (:logo, :name, :stream_url, :web_url, :genre_id, :user_id, :api_key)
+    ");
         $api_key = bin2hex(random_bytes(16));
         $stmt->execute([
             "logo" => $logo,
